@@ -1,0 +1,6 @@
+<div class="topics">
+  {{ range . }}
+    {{ $posts := partialCached "topic-pages.html" . .RelPermalink }}
+    <a href="{{ .RelPermalink }}">{{ partial "icon.html" .Params.icon }}<span>{{ .Title }}</span><small>{{ len $posts }}</small>{{ partial "icon.html" "right" }}</a>
+  {{ end }}
+</div>

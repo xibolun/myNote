@@ -1,3 +1,10 @@
+---
+date: "2020-02-24T23:50:38+08:00"
+title: "Docker 与 VM 的区别"
+categories: ["docker"]
+tags: ["docker"]
+---
+
 ### docker与vm的区别
 
 ### image原理

@@ -1,0 +1,6 @@
+{{- $text := .Description -}}
+{{- if not $text -}}
+  {{- $text = cond .IsPage (.Summary | plainify | htmlUnescape) (printf "%s · %s" .Title site.Params.description) -}}
+{{- end -}}
+{{- if .IsHome }}{{ $text = site.Params.description }}{{ end -}}
+{{- return (replaceRE "\\s+" " " (trim $text " \n\t") | truncate 130 | plainify | default .Title) -}}

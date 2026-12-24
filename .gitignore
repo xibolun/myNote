@@ -52,6 +52,8 @@ velocity.log.*
 velocity.log
 
 public
+/resources/_gen/
+/themes/mogege/
 
 *.sublime-project
 *.sublime-workspace
