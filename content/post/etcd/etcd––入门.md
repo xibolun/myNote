@@ -34,7 +34,7 @@ alias etcdctl='etcdctl --endpoints=10.0.4.175:2379,10.0.4.175:2380 --cacert=/etc
 #### CRUD
 
 ```
-etcdctl put name pengganyu
+etcdctl put name xibolun
 etcdctl get name
 etcdctl watch name
 etcdctl delete name
@@ -50,7 +50,7 @@ etcdctl del name
 [root@ops-pre-4-175 etcd]# etcdctl lease grant 1000
 lease 1b9a74962253858c granted with TTL(1000s)
 ## 绑定key到租约上面
-[root@ops-pre-4-175 etcd]# etcdctl put --lease=1b9a74962253858c name pengganyu
+[root@ops-pre-4-175 etcd]# etcdctl put --lease=1b9a74962253858c name xibolun
 OK
 ## 查看租约的存活时间
 [root@ops-pre-4-175 etcd]# etcdctl lease timetolive 1b9a74962253858c

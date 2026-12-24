@@ -42,7 +42,7 @@ import javax.jms.*;
 
 /**
  * @Date: Created in 27/12/2017 2:19 PM
- * @Author: pengganyu
+ * @Author: xibolun
  * @Desc:
  */
 
@@ -85,7 +85,7 @@ import javax.jms.*;
 
 /**
  * @Date: Created in 27/12/2017 1:01 PM
- * @Author: pengganyu
+ * @Author: xibolun
  * @Desc:
  */
 
@@ -341,7 +341,7 @@ public class TestMProducter {
         @Override
         public void run() {
             while (true) {
-                producter.sendMessage("pengganyu");
+                producter.sendMessage("xibolun");
                 try {
                     Thread.sleep(1000);
                 } catch (InterruptedException e) {
@@ -395,7 +395,7 @@ public class TestConsumer {
         @Override
         public void run() {
             while (true) {
-                consumer.getMessage("pengganyu");
+                consumer.getMessage("xibolun");
                 try {
                     Thread.sleep(1000);
                 } catch (InterruptedException e) {

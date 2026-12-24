@@ -61,9 +61,9 @@ hf-cmdb0622-1 --drop
 -   `db.test.insert({"name":"zhangsan"}):`
     插入数据，其中test为数据库的库名
 -   `db.dropDatabase()`: 删除当前的数据库
--   `db.createCollection("pengganyu",{capped:true,size:1000})`: 创建固定大小的集合
--   `db.pengganyu.drop()`: 删除集合
--   `db.pengganyu.insert({title:"name"})`: 集合当中插入文档
+-   `db.createCollection("xibolun",{capped:true,size:1000})`: 创建固定大小的集合
+-   `db.xibolun.drop()`: 删除集合
+-   `db.xibolun.insert({title:"name"})`: 集合当中插入文档
 
 #### 重命名一个库
 
@@ -77,7 +77,7 @@ hf-cmdb0622-1 --drop
 
 -   在语句的结尾添加.pretty()可以格式化json
 -   `show collections`： 查看所有的集合
--   `db.pengganyu.find()`;  // 查看文档
+-   `db.xibolun.find()`;  // 查看文档
 -   `db.cms_ci.find().count()`; //统计数量
 -   `db.getCollection('cms_ci_class').find({'displayName':'数据库服务节点','name':'BpDatabaseServiceRef'})`；//and查询方式
 -   `db.getCollection('cms_ci').find({},{"id":0,"source":1});`//返回指定的列，0为不显示，1为显示
@@ -103,10 +103,10 @@ hf-cmdb0622-1 --drop
 
 ### 其他操作
 
--   `db.pengganyu.update({"title":"name"},{\$set:{"title":"pengganyu"}});`更新文档
--   `db.pengganyu.save({xxxx})`: 保存文档
--   `db.pengganyu.remove({})`: 移除所有的文档
--   `db.pengganyu.remove({xxx})`: 移除文档
+-   `db.xibolun.update({"title":"name"},{\$set:{"title":"xibolun"}});`更新文档
+-   `db.xibolun.save({xxxx})`: 保存文档
+-   `db.xibolun.remove({})`: 移除所有的文档
+-   `db.xibolun.remove({xxx})`: 移除文档
 
 索引
 ----

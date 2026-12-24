@@ -40,7 +40,7 @@ command
 1.  docker run -it ubuntu:14.04 : 启动一个容器
 2.  docker run -itd ubuntu:14.04 : 启动一个detach的容器，可以使用docker
     attach或者docker exec重新连接
-3.  docker run -it -n pengganyu : 启动容器时添加容器名称
+3.  docker run -it -n xibolun : 启动容器时添加容器名称
 4.  docker run -it -v /tmp ubuntu:14.04 : 创建容器时添加Volumn
 5.  docker run -it -v /tmp:/tmp ubuntu:14.04 :
     创建容器时添加/tmp卷，同时连接host的/tmp目录，host的/tmp与容器里面的/tmp共享

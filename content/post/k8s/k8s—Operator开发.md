@@ -26,7 +26,7 @@ description: k8s operator
 
 ```shell
 ✗ mkdir $GOPATH/src/mySrv
-✗ operator-sdk init --domain idcos.com --license apache2 --owner "Peng Ganyu"
+✗ operator-sdk init --domain idcos.com --license apache2 --owner "xibolun"
 Writing scaffold for you to edit...
 Get controller runtime:
 $ go get sigs.k8s.io/controller-runtime@v0.7.0

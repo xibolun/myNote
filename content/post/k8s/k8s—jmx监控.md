@@ -85,7 +85,7 @@ services:
     ports:
       - "9090:9090"
     volumes:
-    - /home/pengganyu/monitor/prometheus/prometheus.yml:/prometheus/prometheus.yml
+    - /home/xibolun/monitor/prometheus/prometheus.yml:/prometheus/prometheus.yml
     command: [ '--config.file=/prometheus/prometheus.yml', '--web.enable-lifecycle', '--web.enable-admin-api', '--storage.tsdb.retention=1y' ]
   nodeexporter:
     image: prom/node-exporter:v1.0.1

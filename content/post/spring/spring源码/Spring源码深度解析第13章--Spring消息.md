@@ -7,4 +7,4 @@ tags : ["spring"]
 toc : true
 ---
 
-Spring与ActiveMQ的集成：[ActiveMQ](http://pengganyu.top:40/post/activemq/)
+Spring与ActiveMQ的集成：[ActiveMQ](/tags/activemq/)

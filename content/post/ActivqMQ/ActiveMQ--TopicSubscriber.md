@@ -27,7 +27,7 @@ import javax.jms.*;
 
 /**
  * @Date: Created in 27/12/2017 1:01 PM
- * @Author: pengganyu
+ * @Author: xibolun
  * @Desc:
  */
 
@@ -66,7 +66,7 @@ import javax.jms.*;
 
 /**
  * @Date: Created in 27/12/2017 2:19 PM
- * @Author: pengganyu
+ * @Author: xibolun
  * @Desc:
  */
 
@@ -118,7 +118,7 @@ import javax.jms.*;
 
 /**
  * @Date: Created in 27/12/2017 2:19 PM
- * @Author: pengganyu
+ * @Author: xibolun
  * @Desc:
  */
 
@@ -162,7 +162,7 @@ import javax.jms.*;
 
 /**
  * @Date: Created in 27/12/2017 2:19 PM
- * @Author: pengganyu
+ * @Author: xibolun
  * @Desc:
  */
 

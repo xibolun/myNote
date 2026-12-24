@@ -1,7 +1,7 @@
 baseUrl="https://xibolun.github.io"
 LanguageCode = "zh-CN"
 HasCJKLanguage = true
-Title = "penggy Blog"
+Title = "xibolun Blog"
 Theme = "maupassant"
 pygmentsStyle = "default"
 pygmentsUseClasses = true
@@ -16,7 +16,7 @@ canonifyURLs = true
 
 
 [Author]
-  Name = "pengganyu"
+  Name = "xibolun"
 
 [params]
   busuanzi = false

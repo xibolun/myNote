@@ -1,14 +1,14 @@
 baseUrl="https://kedadiannao220.github.io/"
 LanguageCode = "zh-CN"
 HasCJKLanguage = true
-Title = "penggy Blog"
+Title = "xibolun Blog"
 Theme = "maupassant"
 pygmentsStyle = "default"
 pygmentsUseClasses = true
 RSSUri = "feed.xml"
 
 [Author]
-  Name = "pengganyu"
+  Name = "xibolun"
 
 [Params]
   #BottomIntroduce = "Introduce1 <br/> Introduce2"

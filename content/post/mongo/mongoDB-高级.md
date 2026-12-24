@@ -49,7 +49,7 @@ aggregation();
 /**
  * insert one
  */
-// let user = {"name":'pengganyu','age':10,'address':'hangzhou'};
+// let user = {"name":'xibolun','age':10,'address':'hangzhou'};
 // db.users.insert(user)
 
 
@@ -57,7 +57,7 @@ aggregation();
  * insert multiple
  */
 function insertMany(){
-    let users = [{"name":'pengganyu','age':10,'address':'hangzhou'},
+    let users = [{"name":'xibolun','age':10,'address':'hangzhou'},
     {"name":'yezi','age':10,'address':'hangzhou'},
     {"name":'weixiang','age':10,'address':'hangzhou'}]
     
@@ -82,7 +82,7 @@ function insertMany(){
  */
 function aggregation(){
     printjson(db.users.aggregate([
-        {$match:{'name':'pengganyu'}},
+        {$match:{'name':'xibolun'}},
         {$group:{'_id':'$cust_id',total:{$sum:'age'}}}
     ]))
 }
