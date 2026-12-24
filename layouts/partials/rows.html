@@ -1,0 +1,5 @@
+<ul class="rows">
+  {{ range . }}
+    <li><a href="{{ .RelPermalink }}"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time><span>{{ .Title }}</span></a></li>
+  {{ end }}
+</ul>

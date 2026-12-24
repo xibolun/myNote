@@ -312,6 +312,6 @@ func doSomething(n1 *NameAge, n2 int) { /* */ }
 
 ### 其他库 ###
 #### gofmt ####
-[http://nickgravgaard.com/elastic-tabstops/](elastic-tabstops)
+[Elastic Tabstops](https://nickgravgaard.com/elastic-tabstops/)
 
 

@@ -91,7 +91,7 @@ func TestUpdateEntityIdByHostId(t *testing.T) {
 
 ### urfave/cli ###
 
--  一个bug[https://github.com/urfave/cli/issues/355](issues/355) ####
+-  一个 bug [urfave/cli #355](https://github.com/urfave/cli/issues/355)
 -  如何输出色彩 [bash_color](https://misc.flogisoft.com/bash/tip_colors_and_formatting)
 
 ### cobra ###

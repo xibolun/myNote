@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{ $title := site.Title }}{{ if not .IsHome }}{{ $title = printf "%s · %s" .Title site.Title }}{{ end }}
+  {{ $description := partial "description.html" . }}
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $description }}">
+  <meta name="author" content="{{ site.Params.author }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="/index.xml">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:description" content="{{ $description }}">
+  {{ $cover := (resources.Get "mountains.png").Fill "1200x630 Right jpg q85" }}
+  <meta property="og:image" content="{{ $cover.Permalink }}">
+  <meta name="twitter:card" content="summary_large_image">
+  {{ if .IsPage }}<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ end }}
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark':'light') } catch {}</script>
+  {{ $css := resources.Get "site.css" | minify | fingerprint }}
+  {{ $js := resources.Get "site.js" | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  <script defer src="{{ $js.RelPermalink }}"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="header">
+    <div class="wrap bar">
+      <a class="brand" href="/post/" aria-label="Peng Ganyu 的文章归档"><img src="{{ site.Params.avatar }}" width="36" height="36" alt="">Peng Ganyu</a>
+      <nav id="nav" aria-label="主导航">
+        {{ range slice (slice "/" "首页") (slice "/post/" "文章") (slice "/topics/" "专题") (slice "/books/" "读书") (slice "/about/" "关于") }}
+          {{ $url := index . 0 }}
+          <a href="{{ $url }}" {{ if or (eq $.RelPermalink $url) (and (ne $url "/") (hasPrefix $.RelPermalink $url)) }}aria-current="page"{{ end }}>{{ index . 1 }}</a>
+        {{ end }}
+      </nav>
+      <div class="actions">
+        <button id="open-search" aria-label="搜索文章" aria-haspopup="dialog" title="搜索文章 (/)">{{ partial "icon.html" "search" }}<kbd>/</kbd></button>
+        <button id="theme" aria-label="切换深浅色" title="切换深浅色">{{ partial "icon.html" "moon" }}{{ partial "icon.html" "sun" }}</button>
+        <button id="menu" aria-label="展开或收起导航" aria-controls="nav" aria-expanded="false">{{ partial "icon.html" "menu" }}</button>
+      </div>
+    </div>
+  </header>
+  <main id="main">{{ block "main" . }}{{ end }}</main>
+  <footer class="wrap footer">
+    <span>© {{ site.Params.since }}–{{ now.Year }} 彭甘雨 · <a href="https://gohugo.io/">Hugo</a></span>
+    {{ if and site.Params.busuanzi (eq hugo.Environment "production") }}
+    <span id="busuanzi_container_site_pv" style="display:none">访问量 <span id="busuanzi_value_site_pv"></span></span>
+    <span id="busuanzi_container_site_uv" style="display:none">访客 <span id="busuanzi_value_site_uv"></span></span>
+    <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+    {{ end }}
+    <a href="/tags/">标签</a><a href="/categories/">分类</a><a href="/index.xml">RSS</a><a href="#top">返回顶部</a>
+  </footer>
+  <dialog id="search" aria-label="全文搜索">
+    <div class="search-line">{{ partial "icon.html" "search" }}<input autofocus type="search" placeholder="搜索标题、标签和正文" aria-label="搜索标题、标签和正文"><button aria-label="关闭搜索">{{ partial "icon.html" "close" }}</button></div>
+    <p id="search-status" role="status"></p>
+    <div id="results"></div>
+  </dialog>
+</body>
+</html>

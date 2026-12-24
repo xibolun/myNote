@@ -1,0 +1,36 @@
+name: Blog
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install pinned Hugo
+        run: |
+          scripts/install-hugo.sh "$RUNNER_TEMP/tools"
+          echo "$RUNNER_TEMP/tools" >> "$GITHUB_PATH"
+      - name: Check the site and historical URLs
+        run: |
+          git clone --quiet --depth 1 --branch master https://github.com/xibolun/xibolun.github.io.git "$RUNNER_TEMP/previous"
+          scripts/build.sh "$RUNNER_TEMP/site" "$RUNNER_TEMP/previous"
+      - name: Publish merged sources when cross-repository access is configured
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
+        env:
+          GH_TOKEN: ${{ secrets.BLOG_PAGES_TOKEN }}
+        run: |
+          if [[ -n "$GH_TOKEN" ]]; then
+            ./pub.sh
+          else
+            echo "::notice::Build verified. Publish with ./pub.sh from the merged source checkout."
+          fi

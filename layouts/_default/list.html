@@ -1,0 +1,50 @@
+{{ define "main" }}
+<div class="wrap list">
+  <h1>{{ .Title }}</h1>
+  {{ if eq .Kind "taxonomy" }}
+    <div class="chips">
+      {{ range .Data.Terms.ByCount }}<a href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <small>{{ .Count }}</small></a>{{ end }}
+    </div>
+  {{ else if and (eq .Section "topics") .Sections }}
+    {{ partial "topics.html" .Sections.ByWeight }}
+    <h2>按标签浏览</h2>
+    <div class="chips">{{ range site.Taxonomies.tags.ByCount }}<a href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <small>{{ .Count }}</small></a>{{ end }}</div>
+  {{ else if eq .Section "topics" }}
+    <a class="back" href="/topics/">所有专题</a>
+    {{ partial "rows.html" (partialCached "topic-pages.html" . .RelPermalink) }}
+  {{ else }}
+    {{ $pages := .RegularPages.ByDate.Reverse }}
+    {{ $pager := .Paginate $pages }}
+    {{ if and .IsSection (eq .Section "books") }}
+      <a class="booklist" href="/books/readbooklist/">{{ partial "icon.html" "book" }} 从 2017 年开始的读书列表 {{ partial "icon.html" "right" }}</a>
+      <div class="shelf">
+        {{ range where $pager.Pages "File.BaseFileName" "ne" "ReadBookList" }}
+          <a href="{{ .RelPermalink }}"><span>{{ .Title }}</span><small>{{ .Date.Format "2006.01" }}</small></a>
+        {{ end }}
+      </div>
+    {{ else if and .IsSection (eq .Section "post") }}
+      <div class="filters"><span>共 {{ len $pages }} 篇</span><a href="/topics/troubleshooting/">故障手记</a><a href="/topics/weekly/">SRE 周刊</a><a href="/tags/">标签</a><a href="/categories/">分类</a></div>
+      {{ if eq $pager.PageNumber 1 }}
+        <div class="years">{{ range $pages.GroupByDate "2006" }}<a href="#y{{ .Key }}">{{ .Key }}</a>{{ end }}</div>
+        {{ range $pages.GroupByDate "2006" }}
+          <section id="y{{ .Key }}"><h2>{{ .Key }}</h2>
+          {{ partial "rows.html" (.Pages | complement (where .Pages "Params.tags" "intersect" (slice "sre-weekly"))) }}
+          {{ with where .Pages "Params.tags" "intersect" (slice "sre-weekly") }}
+            <details><summary>SRE 周刊 · {{ len . }} 篇</summary>{{ partial "rows.html" . }}</details>
+          {{ end }}
+          </section>
+        {{ end }}
+      {{ else }}
+        <a class="back" href="/post/">按年份浏览全部文章</a>
+        {{ partial "rows.html" $pager.Pages }}
+      {{ end }}
+    {{ else }}
+      <a class="back" href="/{{ .Data.Plural }}/">所有{{ if eq .Data.Plural "tags" }}标签{{ else }}分类{{ end }}</a>
+      {{ partial "rows.html" $pager.Pages }}
+    {{ end }}
+    {{ if and (gt $pager.TotalPages 1) (or (not .IsSection) (gt $pager.PageNumber 1)) }}
+      <nav class="pages" aria-label="翻页">{{ range $pager.Pagers }}<a href="{{ .URL }}" {{ if eq .PageNumber $pager.PageNumber }}aria-current="page"{{ end }}>{{ .PageNumber }}</a>{{ end }}</nav>
+    {{ end }}
+  {{ end }}
+</div>
+{{ end }}

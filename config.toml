@@ -1,81 +1,36 @@
-baseURL = "https://xibolun.github.io" # <head> 里面的 baseurl 信息，填你的博客地址
-title = "Peng ganyu blog" # 浏览器的标题
-languageCode = "zh-cn" # 语言
-hasCJKLanguage = true # 开启可以让「字数统计」统计汉字
-theme = "mogege" # 主题 (需要自己下载)
-
-
-paginate = 20 # 每页的文章数
-enableEmoji = true # 支持 Emoji
-enableRobotsTXT = true # 支持 robots.txt
-
-
+baseURL = "https://xibolun.github.io/"
+title = "彭甘雨的博客"
+languageCode = "zh-cn"
+defaultContentLanguage = "zh-cn"
+hasCJKLanguage = true
+paginate = 20
+enableEmoji = true
 preserveTaxonomyNames = true
 
-[blackfriday]
-  hrefTargetBlank = true
-  nofollowLinks = true
-  noreferrerLinks = true
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
 
-[Permalinks]
-  posts = "/:year/:filename/"
-
-[menu]
-
-  [[menu.main]]
-    name = "Blog"
-    url = "/post/"
-    weight = 10
-
-  [[menu.main]]
-    name = "Tools"
-    url = "/tags/tool/"
-    weight = 20
-
-  [[menu.main]]
-    name = "Categories"
-    url = "/categories/"
-    weight = 30
-
-  [[menu.main]]
-    name = "Tags"
-    url = "/tags/"
-    weight = 40
-
-  [[menu.main]]
-    name = "读书"
-    url = "/books"
-    weight = 42
-
-  [[menu.main]]
-    name = "SRE周刊"
-    url = "/tags/sre-weekly/"
-    weight = 46
-
-
-  [[menu.main]]
-    name = "About"
-    url = "/about/"
-    weight = 50
+[markup.tableOfContents]
+  startLevel = 1
+  endLevel = 4
+[markup.highlight]
+  style = "nord"
 
 [params]
-    since = 2016
-    author = "pengganyu"                          # Author's name
-    avatar = "/img/person/face.png"           # Author's avatar
-    subtitle = "Walk With God"                  # Subtitle
-    home_mode = "" # post or other
-    enableUtteranc = true  # Utterances 评论系统
+  since = 2016
+  author = "彭甘雨"
+  avatar = "/img/person/face.png"
+  subtitle = "Walk With God"
+  description = "我是彭甘雨，一名 SRE。在这里记录技术、阅读、生活与信仰。"
+  github = "https://github.com/xibolun"
+  busuanzi = true
+  comments = "xibolun/xibolun.github.io"
+  featured = ["post/etcd/一次关于etcd的生产排障", "post/tools/利器", "post/杂谈/谈一下远程办公"]
 
-    google_verification = ""
-
-    description = "Peng ganyu的个人博客" # (Meta) 描述
-
-    googleAnalytics = "UA-101106729-1" # Google 统计 id
-
-    busuanzi = true # 不蒜子计数
-
-[params.utteranc] # Homepage: https://utteranc.es
-    repo = "xibolun/xibolun.github.io" # The repo to store comments
-    issueTerm = "title" # the mapping between blog posts and GitHub issues. 
-    theme = "github-light" # Theme
-    crossorigin = "anonymous" # default: anonymous
+[related]
+  threshold = 30
+  includeNewer = true
+  toLower = true
+  [[related.indices]]
+    name = "tags"
+    weight = 100

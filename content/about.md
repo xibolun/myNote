@@ -1,17 +1,21 @@
 ---
-date :  "2017-11-14T23:36:24+08:00" 
-title : "关于" 
-categories : ["技术文章"] 
-tags : ["about"] 
-toc : false
+date: "2017-11-14T23:36:24+08:00"
+title: "关于我"
+tags: ["about"]
+categories: ["技术文章"]
+description: "彭甘雨，写 Go、做运维，也读书、骑摩托车。"
 ---
 
+我是彭甘雨，常用的网名是 [xibolun](https://github.com/xibolun)。
 
-# About
+从 2016 年开始写这个博客。早些年写 Java、Spring，后来用 Go 比较多，这几年也在折腾容器、服务器和网络。遇到一个问题，找了半天才解决，就顺手记在这里，省得下次再找。
 
-- 长驻杭州城西，七牛云
-- 常用golang，自动化，容器技术；
-- 信耶稣，对于自己的人生和信仰多花时间是有意义的
-- 喜欢看书，书是人类进步的阶梯，看书一定要记笔记，[自己的读书列表](https://xibolun.github.io/books/readbooklist/)
-- 喜欢折腾工具，提高工作效率，[个人常用的利器](https://xibolun.github.io/post/tools/%E5%88%A9%E5%99%A8/)
-- 喜欢摩托车，目前在骑一辆入门级[adv—猛鸷](https://xibolun.github.io/post/%E6%9C%BA%E8%BD%A6/%E7%8E%A9%E6%91%A9%E6%89%98%E8%BD%A6%E8%8A%B1%E4%BA%86%E5%A4%9A%E5%B0%91%E9%92%B1/)
+如果是来查问题的，可以从[故障手记](/topics/troubleshooting/)开始。喜欢折腾工具的话，这里有我写过的[工具笔记](/topics/tools/)。
+
+### 博客以外
+
+我信耶稣。首页的 *Walk With God*，也是我对自己的提醒。
+
+喜欢读书，从 2017 年开始记[读书列表](/books/readbooklist/)，有些书读完了还会写一点[读后感](/books/)。也喜欢骑摩托车，曾经认真算过一笔账，[玩摩托车花了多少钱](/post/机车/玩摩托车花了多少钱/)。
+
+每隔一段时间，回过头来写一篇[年度总结](/tags/年度总结/)。技术会过时，当时在想些什么，倒是很值得留下来。

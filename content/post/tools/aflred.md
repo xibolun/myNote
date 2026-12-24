@@ -1,8 +1,8 @@
 ---
 date :  "2023-04-27 10:24:20+08:00"
 title : "Alfred snippets日期格式化" 
-categories : ["tools"] 
-tags : ["alfred"] 
+categories : ["tool"]
+tags : ["alfred", "tool"]
 toc : true
 description: alfred snippets data forma
 ---

@@ -1,3 +1,10 @@
+---
+date: "2021-12-16T13:13:51+08:00"
+title: "etcd 分布式锁"
+categories: ["etcd"]
+tags: ["etcd"]
+---
+
 ### 大纲 
 
 - etcd分布式锁演示：使用etcdctl

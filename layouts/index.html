@@ -1,0 +1,39 @@
+{{ define "main" }}
+{{ $posts := where site.RegularPages "Section" "post" }}
+{{ $recent := $posts | complement (where $posts "Params.tags" "intersect" (slice "sre-weekly")) }}
+{{ $art := (resources.Get "mountains.png").Resize "2000x webp q86" }}
+<div class="wrap hero">
+  <img src="{{ $art.RelPermalink }}" width="{{ $art.Width }}" height="{{ $art.Height }}" alt="" fetchpriority="high">
+  <div class="intro">
+    <h1>{{ site.Params.subtitle }}<span>.</span></h1>
+    <p>{{ site.Params.description }}</p>
+    <div class="social">
+      <a href="{{ site.Params.github }}">{{ partial "icon.html" "github" }}GitHub</a>
+      <a href="/index.xml">{{ partial "icon.html" "rss" }}订阅 RSS</a>
+    </div>
+  </div>
+</div>
+<div class="wrap grid">
+  <div>
+    <section>
+      <div class="section-title"><h2>{{ partial "icon.html" "clock" }}最近更新</h2><a href="/post/">全部文章 {{ partial "icon.html" "right" }}</a></div>
+      {{ partial "rows.html" (first 6 $recent) }}
+    </section>
+    <section>
+      <div class="section-title"><h2>{{ partial "icon.html" "star" }}精选文章</h2></div>
+      {{ $selection := slice }}{{ range site.Params.featured }}{{ with site.GetPage . }}{{ $selection = $selection | append . }}{{ end }}{{ end }}
+      {{ partial "rows.html" $selection }}
+    </section>
+  </div>
+  <aside>
+    <section>
+      <div class="section-title"><h2>{{ partial "icon.html" "layers" }}技术专题</h2><a href="/topics/">全部专题 {{ partial "icon.html" "right" }}</a></div>
+      {{ partial "topics.html" (first 6 (site.GetPage "/topics").Sections.ByWeight) }}
+    </section>
+    <section>
+      <div class="section-title"><h2>{{ partial "icon.html" "coffee" }}生活记录</h2></div>
+      <div class="life"><a href="/tags/年度总结/">年度总结</a><a href="/books/">我的书架</a><a href="/post/机车/玩摩托车花了多少钱/">摩托车</a><a href="/tags/杂谈/">杂谈</a></div>
+    </section>
+  </aside>
+</div>
+{{ end }}

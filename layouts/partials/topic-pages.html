@@ -1,0 +1,9 @@
+{{- $items := slice -}}
+{{- $topic := . -}}
+{{- range where site.RegularPages "Section" "post" -}}
+  {{- $folder := index (split .File.Dir "/") 1 -}}
+  {{- if or (in ($topic.Params.folders | default slice) $folder) (intersect (.Params.tags | default slice) ($topic.Params.matchtags | default slice)) -}}
+    {{- $items = $items | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $items -}}

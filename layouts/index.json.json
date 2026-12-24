@@ -1,0 +1,5 @@
+{{- $rows := slice -}}
+{{- range (where site.RegularPages "Section" "in" (slice "post" "books")).ByDate.Reverse -}}
+  {{- $rows = $rows | append (dict "title" .Title "url" .RelPermalink "date" (.Date.Format "2006-01-02") "tags" (delimit (.Params.tags | default slice) " ") "text" (replaceRE "\\s+" " " .Plain)) -}}
+{{- end -}}
+{{- $rows | jsonify -}}

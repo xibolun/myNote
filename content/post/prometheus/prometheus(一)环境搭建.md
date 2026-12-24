@@ -2,7 +2,7 @@
 date :  "2020-08-06T18:00:55+08:00" 
 title : "prometheus(一)环境搭建" 
 categories : ["技术文章"] 
-tags : ["prometheues"] 
+tags : ["prometheus"]
 toc : true
 ---
 

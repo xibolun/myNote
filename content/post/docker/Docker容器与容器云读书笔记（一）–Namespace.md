@@ -176,7 +176,7 @@ My parent PID is: 0
 127136 pts/0    00:00:00 bash
 127663 pts/0    00:00:00 ps
 ```
-因为`ps`读取的是原`host proc`下的文件，所以还需要做`mount`隔离
+因为`ps`读取的是原`host proc`下的文件，所以还需要做`mount`隔离
 ### Mount Namespace
 ```c
 ## 修改代码CLONE_NEWNS，由于mount是第一个namespace，所以名称为CLOUD_NEWNS
