@@ -29,7 +29,7 @@
   <a class="skip" href="#main">跳到正文</a>
   <header class="header">
     <div class="wrap bar">
-      <a class="brand" href="/post/" aria-label="Peng Ganyu 的文章归档"><img src="{{ site.Params.avatar }}" width="36" height="36" alt="">Peng Ganyu</a>
+      <a class="brand" href="/post/" aria-label="{{ site.Params.author }} 的文章归档"><img src="{{ site.Params.avatar }}" width="36" height="36" alt="">{{ site.Params.author }}</a>
       <nav id="nav" aria-label="主导航">
         {{ range slice (slice "/" "首页") (slice "/post/" "文章") (slice "/topics/" "专题") (slice "/books/" "读书") (slice "/about/" "关于") }}
           {{ $url := index . 0 }}
@@ -45,7 +45,7 @@
   </header>
   <main id="main">{{ block "main" . }}{{ end }}</main>
   <footer class="wrap footer">
-    <span>© {{ site.Params.since }}–{{ now.Year }} 彭甘雨 · <a href="https://gohugo.io/">Hugo</a></span>
+    <span>© {{ site.Params.since }}–{{ now.Year }} {{ site.Params.author }} · <a href="https://gohugo.io/">Hugo</a></span>
     {{ if and site.Params.busuanzi (eq hugo.Environment "production") }}
     <span id="busuanzi_container_site_pv" style="display:none">访问量 <span id="busuanzi_value_site_pv"></span></span>
     <span id="busuanzi_container_site_uv" style="display:none">访客 <span id="busuanzi_value_site_uv"></span></span>

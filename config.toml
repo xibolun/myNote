@@ -1,5 +1,5 @@
 baseURL = "https://xibolun.github.io/"
-title = "彭甘雨的博客"
+title = "xibolun 的博客"
 languageCode = "zh-cn"
 defaultContentLanguage = "zh-cn"
 hasCJKLanguage = true
@@ -18,10 +18,10 @@ preserveTaxonomyNames = true
 
 [params]
   since = 2016
-  author = "彭甘雨"
+  author = "xibolun"
   avatar = "/img/person/face.png"
   subtitle = "Walk With God"
-  description = "我是彭甘雨，一名 SRE。在这里记录技术、阅读、生活与信仰。"
+  description = "我是 xibolun，一名 SRE。在这里记录技术、阅读、生活与信仰。"
   github = "https://github.com/xibolun"
   busuanzi = true
   comments = "xibolun/xibolun.github.io"

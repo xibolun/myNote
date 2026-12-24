@@ -30,7 +30,7 @@ toc : true
 -   配置properties文件
 
 ``` {.txt}
-amazon.accountId=pengganyu
+amazon.accountId=xibolun
 ```
 
 -   PropertyConfig信息，需要添加@ConfigurationProperties注解

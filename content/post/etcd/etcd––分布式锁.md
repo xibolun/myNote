@@ -21,11 +21,11 @@ tags: ["etcd"]
 
   ```
   # client1上锁
-  ➜  ~ etcdctl lock pengganyu --ttl=100
-  pengganyu/694d7d563e90b23e
+  ➜  ~ etcdctl lock xibolun --ttl=100
+  xibolun/694d7d563e90b23e
   
   # client2读取
-  ➜  ~ etcdctl get --prefix pengganyu/
-  pengganyu/694d7d563e90b23e
+  ➜  ~ etcdctl get --prefix xibolun/
+  xibolun/694d7d563e90b23e
   ```
 

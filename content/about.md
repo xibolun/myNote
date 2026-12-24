@@ -3,10 +3,10 @@ date: "2017-11-14T23:36:24+08:00"
 title: "关于我"
 tags: ["about"]
 categories: ["技术文章"]
-description: "彭甘雨，写 Go、做运维，也读书、骑摩托车。"
+description: "xibolun，写 Go、做运维，也读书、骑摩托车。"
 ---
 
-我是彭甘雨，常用的网名是 [xibolun](https://github.com/xibolun)。
+我是 [xibolun](https://github.com/xibolun)。
 
 从 2016 年开始写这个博客。早些年写 Java、Spring，后来用 Go 比较多，这几年也在折腾容器、服务器和网络。遇到一个问题，找了半天才解决，就顺手记在这里，省得下次再找。
 

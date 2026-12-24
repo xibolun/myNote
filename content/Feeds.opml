@@ -48,7 +48,7 @@
 <outline type="rss" title="emacser刚哥" text="emacser刚哥" htmlUrl="http://lijigang.github.io/" xmlUrl="https://www.lijigang.com/rss.xml" />
 <outline title="二丫讲梵" htmlUrl="https://wiki.eryajf.net" xmlUrl="https://wiki.eryajf.net/rss.xml" type="rss" text="二丫讲梵" />
 <outline type="rss" title="重庆乔克" text="重庆乔克" htmlUrl="http://localhost:8090/" xmlUrl="https://www.jokerbai.com/rss.xml" />
-<outline text="Posts on Peng ganyu blog" htmlUrl="https://xibolun.github.io/post/" type="rss" xmlUrl="https://xibolun.github.io/post/index.xml" title="Posts on Peng ganyu blog" />
+<outline text="xibolun 的博客" htmlUrl="https://xibolun.github.io/post/" type="rss" xmlUrl="https://xibolun.github.io/post/index.xml" title="xibolun 的博客" />
 <outline title="介绍 on SuperTechFans" type="rss" text="介绍 on SuperTechFans" htmlUrl="https://supertechfans.com/cn/" xmlUrl="https://www.supertechfans.com/cn/index.xml" />
 <outline title="潮流周刊" text="潮流周刊" type="rss" htmlUrl="https://weekly.tw93.fun/" xmlUrl="https://weekly.tw93.fun/rss.xml" />
 <outline title="Taxodium" xmlUrl="https://taxodium.ink/rss.xml" type="rss" htmlUrl="https://taxodium.ink/" text="Taxodium" />

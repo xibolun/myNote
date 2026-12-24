@@ -71,8 +71,8 @@ tree
 commit
 ➜  common git:(master) git cat-file -p 1411e43caf627123774c1d6fcbf8478f5f57d38f
 tree e5ad8d7c68ffd2b55209ab9a1078600fb7deeb3d
-author pengganyu <peng_gy@163.com> 1602320472 +0800
-committer pengganyu <peng_gy@163.com> 1602320472 +0800
+author xibolun <xibolun@example.com> 1602320472 +0800
+committer xibolun <xibolun@example.com> 1602320472 +0800
 
 add file test.txt
 ```
