@@ -1,7 +1,7 @@
 {{ define "main" }}
 {{ $posts := where site.RegularPages "Section" "post" }}
 {{ $recent := $posts | complement (where $posts "Params.tags" "intersect" (slice "sre-weekly")) }}
-{{ $art := (resources.Get "mountains.png").Resize "2000x webp q86" }}
+{{ $art := ((resources.Get "mountains.png").Filter images.Grayscale).Resize "2000x webp q86" }}
 <div class="wrap hero">
   <img src="{{ $art.RelPermalink }}" width="{{ $art.Width }}" height="{{ $art.Height }}" alt="" fetchpriority="high">
   <div class="intro">

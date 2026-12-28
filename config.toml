@@ -14,7 +14,7 @@ preserveTaxonomyNames = true
   startLevel = 1
   endLevel = 4
 [markup.highlight]
-  style = "nord"
+  noClasses = false
 
 [params]
   since = 2016
